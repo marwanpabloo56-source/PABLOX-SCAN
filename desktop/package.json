@@ -1,0 +1,10 @@
+{
+  "name": "pablox-scan",
+  "productName": "PABLOX Scan",
+  "version": "1.0.0",
+  "description": "PABLOX Scan - offline Arabic barcode cashier for supermarkets",
+  "main": "main.js",
+  "author": "PABLOX",
+  "license": "UNLICENSED",
+  "private": true
+}

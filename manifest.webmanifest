@@ -1,0 +1,31 @@
+{
+  "name": "PABLOX Scan — كاشير بالباركود",
+  "short_name": "PABLOX Scan",
+  "description": "نظام كاشير عربي شغال أوفلاين للسوبر ماركت: باركود، أصناف وأسعار، أوردرات، خصم، طباعة بون 80mm، تقرير مبيعات اليوم.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape-primary",
+  "background_color": "#0b0d12",
+  "theme_color": "#0b0d12",
+  "categories": [
+    "business",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

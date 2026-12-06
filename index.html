@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>PABLOX Scan — كاشير بالباركود</title>
+<meta name="description" content="PABLOX Scan: نظام كاشير عربي شغال أوفلاين للسوبر ماركت والبقالة — باركود، أصناف، فاتورة، تقارير" />
+<meta name="theme-color" content="#08090d" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="icon" href="./icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="./icon.svg" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="PABLOX Scan" />
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+<!-- أيقونات -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe9a8"/><stop offset=".45" stop-color="#ffb020"/><stop offset="1" stop-color="#ff6a00"/>
+    </linearGradient>
+    <linearGradient id="gGoldSoft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="rgba(255,255,255,.5)"/><stop offset=".5" stop-color="rgba(255,255,255,0)"/>
+    </linearGradient>
+  </defs>
+  <!-- مارك PABLOX -->
+  <symbol id="i-mark" viewBox="0 0 100 100">
+    <rect x="1" y="1" width="98" height="98" rx="27" fill="url(#gGold)"/>
+    <rect x="1" y="1" width="98" height="98" rx="27" fill="url(#gGoldSoft)" opacity=".55"/>
+    <rect x="2.2" y="2.2" width="95.6" height="95.6" rx="26" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.4"/>
+    <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2.6" stroke-dasharray="32 232" stroke-linecap="round"/>
+    <path d="M37 75V27h17.5c11.6 0 19 7 19 16.5S66.1 60 54.5 60H37"
+          fill="none" stroke="#180f03" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="74" cy="74" r="4.6" fill="#180f03" opacity=".9"/>
+  </symbol>
+  <!-- مارك أبيض/أسود للطباعة -->
+  <symbol id="i-mark-ink" viewBox="0 0 100 100">
+    <rect x="2" y="2" width="96" height="96" rx="26" fill="none" stroke="#000" stroke-width="5"/>
+    <path d="M37 75V27h17.5c11.6 0 19 7 19 16.5S66.1 60 54.5 60H37"
+          fill="none" stroke="#000" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="74" cy="74" r="4.4" fill="#000"/>
+  </symbol>
+  <!-- أيقونات الأقسام -->
+  <symbol id="c-burger" viewBox="0 0 24 24"><path d="M4 10.5C4 7.2 7.6 4.5 12 4.5s8 2.7 8 6z"/><path d="M3.6 13.6h16.8"/><path d="M3.6 16.4h16.8"/><path d="M4 19.5h16"/></symbol>
+  <symbol id="c-sandwich" viewBox="0 0 24 24"><path d="M12 3.2L21 20.2H3z"/><path d="M7.6 13.4h8.8"/></symbol>
+  <symbol id="c-grill" viewBox="0 0 24 24"><path d="M6 8.2h8.6a4 4 0 010 8H9.2A3.2 3.2 0 016 13z"/><circle cx="10.4" cy="12.2" r="1"/></symbol>
+  <symbol id="c-chicken" viewBox="0 0 24 24"><path d="M14.6 3.8a5.2 5.2 0 014.1 8.6l-3.2 3.2a4.2 4.2 0 01-5.9-5.9l3.2-3.2a5.2 5.2 0 011.8-2.7z"/><path d="M8.4 15.6L4 20"/></symbol>
+  <symbol id="c-fries" viewBox="0 0 24 24"><path d="M6.4 10h11.2l-1.4 10.2H7.8z"/><path d="M9.2 10V5.2M12 10V3.4M14.8 10V6.2"/></symbol>
+  <symbol id="c-cold" viewBox="0 0 24 24"><path d="M6 7.2h12L16.4 20.4H7.6z"/><path d="M14.2 7.2L16 3.4"/></symbol>
+  <symbol id="c-hot" viewBox="0 0 24 24"><path d="M5 9.2h11v5.6a5 5 0 01-5 5h-1a5 5 0 01-5-5z"/><path d="M16 11h2a2.5 2.5 0 010 5h-2"/><path d="M8.2 6.4c0-1 1-1 1-2M12.2 6.4c0-1 1-1 1-2"/></symbol>
+  <symbol id="c-sweet" viewBox="0 0 24 24"><path d="M4 20.4h16"/><path d="M6.4 20.4v-6a5.6 5.6 0 0111.2 0v6"/><path d="M12 5.2v3"/><circle cx="12" cy="3.6" r="1"/></symbol>
+  <symbol id="c-fish" viewBox="0 0 24 24"><path d="M3.2 12c3.8-4.8 9.6-5.8 13.4-3.8L20.8 6l-1 6 1 6-4.2-2.2C12.8 17.8 7 16.8 3.2 12z"/><circle cx="8.4" cy="11.2" r=".9"/></symbol>
+  <symbol id="c-pizza" viewBox="0 0 24 24"><path d="M12 3.4L21 19.6a1 1 0 01-1.3 1.3L12 18.2l-7.7 2.7A1 1 0 013 19.6z"/><circle cx="10" cy="10.4" r="1.1"/><circle cx="14" cy="13.6" r="1.1"/></symbol>
+  <symbol id="c-crepe" viewBox="0 0 24 24"><path d="M3.6 8.4c0-2.6 3.8-4.6 8.4-4.6s8.4 2 8.4 4.6-3.8 4.6-8.4 4.6S3.6 11 3.6 8.4z"/><path d="M3.6 8.4v5.2c0 2.6 3.8 4.6 8.4 4.6s8.4-2 8.4-4.6V8.4"/><path d="M8.4 9.6c2.4 1 4.8 1 7.2 0"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4l10-10-4-4L4 16v4z"/><path d="M14 6l4 4"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 17h10v4H7z"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M3 4h2l2.4 11h11L21 7H6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h12v18H6a2 2 0 01-2-2z"/><path d="M8 3v18"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.4" width="15" height="10.2" rx="2.8"/><path d="M8.2 10.4V7.6a3.8 3.8 0 017.6 0v2.8"/><circle cx="12" cy="15.3" r="1.35"/><path d="M12 16.7v1.9"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></symbol>
+  <symbol id="c-box" viewBox="0 0 24 24"><path d="M3 8l9-4 9 4v8l-9 4-9-4z"/><path d="M3 8l9 4 9-4M12 12v8"/></symbol>
+  <symbol id="c-milk" viewBox="0 0 24 24"><path d="M9 3h6v3l2 3v11H7V9l2-3z"/><path d="M7 12h10"/></symbol>
+  <symbol id="c-bread" viewBox="0 0 24 24"><path d="M4 12c0-3 2-5 5-5h6c3 0 5 2 5 5v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M9 7v3M13 7v3M17 7v3"/></symbol>
+  <symbol id="c-clean" viewBox="0 0 24 24"><path d="M8 9h8l1 11H7z"/><path d="M10 9V5h4v4M17 5h3"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 6v12M6.5 6v12M10 6v8M13.5 6v12M17 6v8M20.5 6v12"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 21V9M7 13l5-5 5 5M4 4h16"/></symbol>
+  <symbol id="i-install" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-cash" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2s5 5 5 9a5 5 0 01-10 0c0-1.6.8-3 1.8-4.2C9.6 8.6 10 10 11 10c1.2 0 1.6-1.4 1-8z"/></symbol>
+</svg>
+
+<!-- شاشة البداية -->
+<div class="splash" id="splash">
+  <div class="splash-logo-wrap">
+    <img class="splash-logo" id="splashLogo" alt="PABLOX" />
+    <span class="splash-shine" aria-hidden="true"></span>
+  </div>
+  <div class="splash-tag">CASHIER&nbsp;SYSTEM</div>
+  <div class="splash-bar"><i></i></div>
+</div>
+
+<div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
+
+<header class="topbar">
+  <div class="tb-row">
+    <div class="brand">
+      <img class="brand-logo" id="brandLogo" alt="PABLOX" />
+      <div class="brand-txt">
+        <div class="brand-name" id="shopName">سوبر ماركت</div>
+        <div class="brand-sub">PABLOX SCAN</div>
+      </div>
+    </div>
+    <div class="topbar-end">
+      <button class="btn ghost small icon-only hidden" id="installBtn" title="تثبيت البرنامج على الجهاز" aria-label="تثبيت البرنامج على الجهاز"><svg class="ic"><use href="#i-install"/></svg></button>
+      <div class="clock">
+        <div class="clock-time" id="clockTime">--:--</div>
+        <div class="clock-date" id="clockDate">—</div>
+      </div>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="أقسام البرنامج">
+    <span class="tab-ind" id="tabInd" aria-hidden="true"></span>
+    <button class="tab active" data-view="pos"><svg class="ic"><use href="#i-cart"/></svg> الكاشير</button>
+    <button class="tab" data-view="menu"><svg class="ic"><use href="#i-book"/></svg> المنيو</button>
+    <button class="tab" data-view="orders"><svg class="ic"><use href="#i-print"/></svg> الأوردرات</button>
+    <button class="tab" data-view="report"><svg class="ic"><use href="#i-chart"/></svg> التقارير</button>
+    <button class="tab" data-view="settings"><svg class="ic"><use href="#i-gear"/></svg> الإعدادات</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ================= الكاشير ================= -->
+  <section class="view active" id="view-pos">
+    <div class="shift-strip">
+      <div class="shift-idle" id="shiftIdle">
+        <div class="shift-row-main">
+          <div class="shift-ic"><svg class="ic"><use href="#i-chart"/></svg></div>
+          <div>
+            <div class="shift-title">مفيش شيفت شغال</div>
+            <div class="shift-sub">ابدأ شيفت عشان كل أوردر يتحسب على وردية، ويطلعلك تقرير آخر الشيفت</div>
+          </div>
+        </div>
+        <button class="btn primary" id="startShiftBtn"><svg class="ic"><use href="#i-check"/></svg> ابدأ شيفت</button>
+      </div>
+      <div class="shift-live hidden" id="shiftLive">
+        <div class="shift-row-main">
+          <span class="shift-dot"></span>
+          <div>
+            <div class="shift-title">شيفت شغال <span class="shift-since" id="shiftSince"></span></div>
+            <div class="shift-sub"><span id="shiftLiveNums"></span> · <span id="shiftDur"></span></div>
+          </div>
+        </div>
+        <button class="btn" id="endShiftBtn"><svg class="ic"><use href="#i-lock"/></svg> إنهاء الشيفت</button>
+      </div>
+    </div>
+    <div class="pos-grid">
+      <div class="panel menu-panel">
+        <div class="menu-head">
+          <div class="search-wrap">
+            <svg class="ic search-ic"><use href="#i-search"/></svg>
+            <input id="search" class="input search" type="search" placeholder="دوّر على صنف… (F2)" autocomplete="off" />
+          </div>
+          <div class="chips" id="catChips"></div>
+        </div>
+        <div class="pos-hero" id="posHero">
+          <h2>الأقسام</h2>
+          <span>اختار القسم، وتفتح أصنافه وصوره وأسعاره</span>
+        </div>
+        <div class="item-grid" id="itemGrid"></div>
+        <div class="empty hidden" id="menuEmpty">
+          <div class="empty-emoji">🍽️</div>
+          <p>مفيش أصناف هنا. ضيف أصناف من صفحة <b>المنيو</b>.</p>
+        </div>
+      </div>
+
+      <aside class="panel cart-panel">
+        <div class="cart-head">
+          <div class="cart-head-main">
+            <div class="cart-badge"><svg class="ic"><use href="#i-cart"/></svg></div>
+            <div>
+              <div class="cart-title">الأوردر الحالي</div>
+              <div class="cart-no" id="cartNo">#0001</div>
+            </div>
+          </div>
+          <button class="icon-btn wide" id="clearCart" title="تفريغ الأوردر"><svg class="ic"><use href="#i-trash"/></svg></button>
+        </div>
+        <div class="scan-row">
+          <svg class="ic scan-ic"><use href="#i-scan"/></svg>
+          <input id="scanInput" class="input scan-input" type="text" autocomplete="off" placeholder="امسح الباركود هنا…" />
+          <button class="icon-btn" id="scanBtn" title="إضافة بالباركود"><svg class="ic"><use href="#i-check"/></svg></button>
+        </div>
+
+        <div class="cart-lines" id="cartLines"></div>
+
+        <div class="cart-empty" id="cartEmpty">
+          <div class="empty-orb"><svg class="ic"><use href="#i-cart"/></svg></div>
+          <p>دوس على أي صنف يتحط في الفاتورة</p>
+          <span class="hint">اختصارات: F2 بحث · F9 إتمام</span>
+        </div>
+
+        <div class="cart-foot">
+          <div class="row">
+            <span>الإجمالي الفرعي</span>
+            <b id="sumSubtotal">0.00 ج.م</b>
+          </div>
+
+          <div class="row discount-row">
+            <span>خصم</span>
+            <div class="discount-inputs">
+              <input id="discountValue" class="input tiny" type="number" min="0" step="0.5" value="0" inputmode="decimal" />
+              <div class="seg mini" id="discountType">
+                <button class="active" data-dtype="amount">ج.م</button>
+                <button data-dtype="percent">%</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="row hidden" id="taxRow">
+            <span>ضريبة (<span id="taxPct">0</span>%)</span>
+            <b id="sumTax">0.00 ج.م</b>
+          </div>
+
+          <div class="total-block">
+            <div class="total-label">الإجمالي المطلوب</div>
+            <div class="total-row"><b id="sumTotal">0.00</b><span class="cur">ج.م</span></div>
+          </div>
+
+          <div class="seg pay" id="payMethod">
+            <button class="active" data-pay="cash"><svg class="ic"><use href="#i-cash"/></svg> كاش</button>
+            <button data-pay="visa"><svg class="ic"><use href="#i-card"/></svg> فيزا</button>
+          </div>
+
+          <button class="btn primary big" id="checkout" disabled>
+            <svg class="ic"><use href="#i-check"/></svg> إتمام الطلب
+          </button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= المنيو ================= -->
+  <section class="view" id="view-menu">
+    <div class="page-hero"><h1>المنيو</h1><span>الأقسام والأصناف والأسعار — كل حاجة تتعدل من هنا</span></div>
+    <div class="manage-grid">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>الأقسام</h2>
+          <button class="btn small" id="addCat"><svg class="ic"><use href="#i-plus"/></svg> قسم</button>
+        </div>
+        <div class="cat-list" id="catList"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>الأصناف <span class="muted small" id="itemsCount"></span></h2>
+          <div class="head-actions">
+            <div class="search-wrap sm">
+              <svg class="ic search-ic"><use href="#i-search"/></svg>
+              <input id="searchItems" class="input search" type="search" placeholder="دوّر…" />
+            </div>
+            <button class="btn small" id="importItems"><svg class="ic"><use href="#i-upload"/></svg> استيراد</button>
+            <button class="btn small" id="exportItems"><svg class="ic"><use href="#i-download"/></svg> تصدير</button>
+            <button class="btn small primary" id="addItem"><svg class="ic"><use href="#i-plus"/></svg> صنف جديد</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>الصنف</th>
+                <th>القسم</th>
+                <th>باركود</th>
+                <th class="num">السعر</th>
+                <th>الحالة</th>
+                <th class="num">إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="itemsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= الأوردرات ================= -->
+  <section class="view" id="view-orders">
+    <div class="page-hero"><h1>الأوردرات</h1><span>كل أوردر محفوظ على الجهاز، وتقدر تطبع أي فاتورة تاني</span></div>
+    <div class="panel">
+      <div class="panel-head">
+        <h2>سجل الأوردرات</h2>
+        <div class="seg" id="ordersFilter">
+          <button class="active" data-filter="today">اليوم</button>
+          <button data-filter="all">الكل</button>
+        </div>
+      </div>
+      <div id="ordersList" class="orders-list"></div>
+    </div>
+  </section>
+
+  <!-- ================= التقارير ================= -->
+  <section class="view" id="view-report">
+    <div class="page-hero"><h1>التقارير</h1><span>مبيعات اليوم بالأرقام — إجمالي، عدد أوردرات، وأكثر الأصناف</span></div>
+    <div class="panel">
+      <div class="panel-head">
+        <h2>ملخص اليوم</h2>
+        <div class="head-actions">
+          <input type="date" id="reportDate" class="input" />
+          <label class="chk"><input type="checkbox" id="reportDetailed" /> نسخة تفصيلية</label>
+          <button class="btn" id="printReportBtn"><svg class="ic"><use href="#i-print"/></svg> طباعة التقرير</button>
+          <button class="btn small" id="exportCsv"><svg class="ic"><use href="#i-download"/></svg> تصدير CSV</button>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat s1">
+          <div class="stat-label">إجمالي المبيعات</div>
+          <div class="stat-value" id="rTotal">0.00 <span class="cur">ج.م</span></div>
+        </div>
+        <div class="stat s2">
+          <div class="stat-label">عدد الأوردرات</div>
+          <div class="stat-value" id="rCount">0</div>
+        </div>
+        <div class="stat s3">
+          <div class="stat-label">متوسط الفاتورة</div>
+          <div class="stat-value" id="rAvg">0.00 <span class="cur">ج.م</span></div>
+        </div>
+        <div class="stat s4">
+          <div class="stat-label">إجمالي الخصومات</div>
+          <div class="stat-value" id="rDiscount">0.00 <span class="cur">ج.م</span></div>
+        </div>
+      </div>
+
+      <div class="report-grid">
+        <div class="report-card">
+          <h3>طرق الدفع</h3>
+          <div id="rPayments" class="pay-split"></div>
+        </div>
+        <div class="report-card">
+          <h3>أكثر الأصناف مبيعًا</h3>
+          <div id="rTopItems" class="top-items"></div>
+        </div>
+      </div>
+
+      <div class="report-card">
+        <h3>المبيعات بالساعة</h3>
+        <div class="hours" id="rHours"></div>
+      </div>
+
+      <div class="report-card">
+        <h3>الورديات (الشيفتات)</h3>
+        <div id="shiftHistory" class="shift-history"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= الإعدادات ================= -->
+  <section class="view" id="view-settings">
+    <div class="page-hero"><h1>الإعدادات</h1><span>بيانات المحل، الشكل والألوان، والنسخ الاحتياطي</span></div>
+
+    <div class="lock-gate" id="lockGate" hidden></div>
+
+    <div class="panel narrow" id="securityPanel">
+      <div class="panel-head"><h2>القفل والأمان</h2></div>
+      <p class="muted small">الإعدادات محمية برقم سري عشان أي حد يشتغل على الكاشير من غير ما يغيّر هوية المطعم أو الطباعة أو يضيف مطعم. إضافة الأصناف وتغيير الأسعار في شاشة المنيو مفتوحة للكل من غير رقم.</p>
+      <div class="sec-row">
+        <button class="btn" id="changePin"><svg class="ic"><use href="#i-lock"/></svg> تغيير الرقم السري</button>
+        <button class="btn" id="newRecovery"><svg class="ic"><use href="#i-lock"/></svg> رمز استرجاع جديد</button>
+        <button class="btn" id="lockNow"><svg class="ic"><use href="#i-lock"/></svg> اقفل دلوقتي</button>
+      </div>
+      <p class="muted small" id="secStatus" style="margin-top:12px"></p>
+    </div>
+    <div class="panel narrow">
+      <div class="panel-head"><h2>بيانات المحل</h2></div>
+      <div class="form-grid">
+        <label>اسم المحل
+          <input id="sName" class="input" type="text" />
+        </label>
+        <label>رقم التليفون
+          <input id="sPhone" class="input" type="text" inputmode="tel" />
+        </label>
+        <label class="wide">العنوان
+          <input id="sAddress" class="input" type="text" />
+        </label>
+        <label>نسبة الضريبة % (0 = بدون)
+          <input id="sTax" class="input" type="number" min="0" max="100" step="0.5" />
+        </label>
+        <label>كلام أسفل الفاتورة
+          <input id="sFooter" class="input" type="text" />
+        </label>
+      </div>
+      <button class="btn primary" id="saveSettings"><svg class="ic"><use href="#i-check"/></svg> حفظ الإعدادات</button>
+    </div>
+
+    <div class="panel narrow">
+      <div class="panel-head"><h2>الشكل والألوان</h2></div>
+      <p class="muted small">غيّر لون البراند والوضع عشان يطابق هوية كل مطعم بتشتغل معاه.</p>
+      <div class="field-label">لون البراند</div>
+      <div class="theme-swatches" id="themeSwatches"></div>
+      <div class="field-label" style="margin-top:16px">الوضع</div>
+      <div class="seg mode-seg" id="themeMode">
+        <button data-mode="dark" class="active">داكن</button>
+        <button data-mode="light">فاتح</button>
+      </div>
+      <div class="field-label" style="margin-top:16px">صوت الأزرار</div>
+      <div class="seg mode-seg" id="soundSeg">
+        <button data-sound="on" class="active">مفتوح</button>
+        <button data-sound="off">مقفول</button>
+      </div>
+      <p class="muted small" style="margin-top:8px">تكة خفيفة عند إضافة صنف وعند إتمام الأوردر — تقدر تقفلها في أي وقت.</p>
+    </div>
+
+    <div class="panel narrow">
+      <div class="panel-head"><h2>المطاعم</h2></div>
+      <p class="muted small">كل مطعم له اسمه ولوجو ولونه وأقسامه وأصنافه وأوردراته لوحده — بدّل بينهم من هنا.</p>
+      <div class="store-list" id="storeList"></div>
+      <div class="print-actions">
+        <button class="btn primary" id="newStore"><svg class="ic"><use href="#i-plus"/></svg> مطعم جديد</button>
+      </div>
+    </div>
+
+    <div class="panel narrow">
+      <div class="panel-head"><h2>الطباعة</h2></div>
+      <p class="muted small">إعدادات بون الكاشير. بتشتغل مع أي برنتر حراري متسطب على ويندوز من درايفره.</p>
+      <div class="field-label">مقاس الورق</div>
+      <div class="seg mode-seg" id="paperSeg">
+        <button data-paper="58">58mm</button>
+        <button data-paper="80" class="active">80mm</button>
+      </div>
+      <div class="field-label" style="margin-top:16px">حجم الخط</div>
+      <div class="seg mode-seg" id="fontSeg">
+        <button data-pfont="small">صغير</button>
+        <button data-pfont="normal" class="active">عادي</button>
+        <button data-pfont="large">كبير</button>
+      </div>
+      <div class="field-label" style="margin-top:16px">الهوامش</div>
+      <div class="seg mode-seg" id="marginSeg">
+        <button data-pmargin="narrow">ضيق</button>
+        <button data-pmargin="normal" class="active">عادي</button>
+        <button data-pmargin="wide">واسع</button>
+      </div>
+      <div class="field-label" style="margin-top:16px">عدد النسخ</div>
+      <div class="seg mode-seg" id="copiesSeg">
+        <button data-copies="1" class="active">نسخة</button>
+        <button data-copies="2">2</button>
+        <button data-copies="3">3</button>
+      </div>
+      <div class="print-actions">
+        <button class="btn" id="pdfPrint"><svg class="ic"><use href="#i-download"/></svg> حفظ PDF</button>
+        <button class="btn primary" id="testPrint"><svg class="ic"><use href="#i-print"/></svg> تجربة طباعة</button>
+      </div>
+      <p class="muted small" style="margin-top:10px">لو مفيش برنتر متسطب: اضغط "حفظ PDF" واختار "حفظ كـ PDF" من نافذة الطباعة. تقدر تعيد طباعة أي فاتورة من شاشة الأوردرات.</p>
+    </div>
+
+    <div class="panel narrow">
+      <div class="panel-head"><h2>البيانات والنسخ الاحتياطي</h2></div>
+      <p class="muted small">كل حاجة بتتحفظ على الجهاز ده نفسه، فالبرنامج شغال من غير إنترنت. خد نسخة احتياطية كل فترة.</p>
+      <div class="btn-row">
+        <button class="btn" id="exportData"><svg class="ic"><use href="#i-download"/></svg> تنزيل نسخة احتياطية</button>
+        <label class="btn file-btn"><svg class="ic"><use href="#i-upload"/></svg> استرجاع نسخة
+          <input type="file" id="importData" accept="application/json" hidden />
+        </label>
+        <button class="btn" id="seedData">رجّع البيانات التجريبية</button>
+        <button class="btn danger" id="clearOrders">امسح الأوردرات</button>
+        <button class="btn danger" id="clearAll">امسح كل البيانات</button>
+      </div>
+    </div>
+
+    <div class="panel narrow">
+      <div class="panel-head"><h2>تثبيت البرنامج</h2></div>
+      <p class="muted small" id="installHint">
+        من كروم أو إيدج على ويندوز: دوس على أيقونة التثبيت في شريط العنوان، أو من القائمة (⋮) اختار
+        «تثبيت PABLOX». بعد كده البرنامج بيفتح في نافذة لوحده زي أي برنامج على الجهاز.
+      </p>
+      <div class="btn-row">
+        <button class="btn primary" id="installBtn2"><svg class="ic"><use href="#i-install"/></svg> تثبيت الآن</button>
+      </div>
+      <p class="muted small">PABLOX Scan — الإصدار <span id="appVersion">1.3</span></p>
+      <div id="updateRow" class="hidden" style="margin-top:8px">
+        <p class="small" style="margin:0 0 6px;color:#c4a0ff">فيه إصدار أحدث (<span id="newVersion"></span>) — نزّله وثبّته فوق القديم، وبياناتك هتفضل زي ما هي.</p>
+        <button class="btn" id="updateLink"><svg class="ic"><use href="#i-download"/></svg> تنزيل التحديث</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="modal-back hidden" id="modalBack">
+  <div class="modal" id="modal"></div>
+</div>
+
+<div id="printArea" aria-hidden="true"></div>
+<canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
+<div class="toast" id="toast"></div>
+
+<script src="./app.js"></script>
+
+<script>
+/* ---- quiet update check: never blocks startup, silent when offline ---- */
+(function () {
+  var APP_VERSION = "1.0.0";
+  var VURL = "";
+  function parts(v) {
+    return String(v || "").replace(/^v/i, "").split(".").map(function (x) { return parseInt(x, 10) || 0; });
+  }
+  function newer(a, b) {
+    var A = parts(a), B = parts(b);
+    for (var i = 0; i < Math.max(A.length, B.length); i++) {
+      var x = A[i] || 0, y = B[i] || 0;
+      if (x > y) return true;
+      if (x < y) return false;
+    }
+    return false;
+  }
+  function openUrl(u) {
+    if (!u) return;
+    try { if (window.pabloxOpen) { window.pabloxOpen(u); return; } } catch (e) {}
+    try { window.open(u, "_blank", "noopener"); } catch (e) {}
+  }
+  function showUpdate(info) {
+    var row = document.getElementById("updateRow");
+    if (!row) return;
+    var nv = document.getElementById("newVersion");
+    if (nv) nv.textContent = info.version;
+    row.classList.remove("hidden");
+    var btn = document.getElementById("updateLink");
+    if (btn && !btn.dataset.wired) {
+      btn.dataset.wired = "1";
+      btn.addEventListener("click", function () { openUrl(info.url); });
+    }
+  }
+  function check() {
+    function done(info) {
+      try { if (info && info.version && newer(info.version, APP_VERSION)) showUpdate(info); } catch (e) {}
+    }
+    try {
+      if (window.pabloxUpdate && window.pabloxUpdate.check) {
+        Promise.resolve(window.pabloxUpdate.check(VURL)).then(done).catch(function () {});
+        return;
+      }
+      if (typeof fetch !== "function") return;
+      var ctl = typeof AbortController === "function" ? new AbortController() : null;
+      var timer = ctl ? setTimeout(function () { try { ctl.abort(); } catch (e) {} }, 4000) : null;
+      fetch(VURL + "?t=" + Date.now(), { cache: "no-store", signal: ctl ? ctl.signal : undefined })
+        .then(function (r) { return r && r.ok ? r.json() : null; })
+        .then(function (j) { if (timer) clearTimeout(timer); done(j); })
+        .catch(function () { if (timer) clearTimeout(timer); });
+    } catch (e) {}
+  }
+  function stamp() {
+    var el = document.getElementById("appVersion");
+    if (el) el.textContent = APP_VERSION.replace(/\.0$/, "");
+  }
+  function start() { stamp(); setTimeout(check, 1500); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>
+
+</body>
+</html>
